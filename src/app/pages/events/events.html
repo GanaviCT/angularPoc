@@ -1,0 +1,98 @@
+<div class="parent-container">
+    <div class="container-fluid mt-8">
+    <div class="row g-4">
+      <!-- LEFT SIDE: LIST OF COMPETITIONS -->
+      <div class="col-lg-8">
+        <div class="card card-custom">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fa fa-list"></i> Competition List</span>
+            <button class="btn btn-light btn-sm fw-bold" onclick="resetForm()"><i class="fa fa-plus"></i> Add New</button>
+          </div>
+
+
+          <div class="card-body p-4">
+            <table class="table table-bordered table-striped text-center">
+              <thead>
+                <tr class="table-primary">
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Start Date</th>
+                  <th>End Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="competitionTable">
+           @for(item of eventData; track $index){
+                <tr>
+                  <td>{{item.competitionId}}</td>
+                  <td>{{item.title}}</td>
+                  <td>{{item.startDate | date: "dd-MM-yyyy"}}</td>
+                  <td>{{item.endDate | date: "dd-MM-yyyy"}}</td>
+                  <td>{{item.status}}</td>
+                  <td>
+                    <div class="d-flex justify-content-center gap-2">
+                      <button class="btn btn-sm btn-warning"><i class="fa fa-pencil"></i>Edit</button>
+                      <button routerLink="/submissions/{{item.competitionId}}" class="btn btn-sm btn-success"><i class="fa fa-eye"></i>See Submissions</button>
+                      <button class="btn btn-sm btn-danger"><i class="fa fa-trash"></i>Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- More rows dynamically added -->
+            }
+              </tbody>
+            </table>
+          </div>
+        
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: FORM -->
+      <div class="col-lg-4">
+        <div class="card card-custom">
+          <div class="card-header">
+            <i class="fa fa-edit"></i> Create / Edit Competition
+          </div>
+          <div class="card-body p-4">
+            <form id="competitionForm">
+              <!-- <div class="mb-3">
+                <label class="form-label">Competition ID</label>
+                <input type="number" class="form-control" [(ngModel)]="competationObj.competitionId" name="competitionId" placeholder="Auto or Enter manually" required>
+              </div> -->
+              <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" class="form-control" [(ngModel)]="competationObj.title" name="title" placeholder="Enter title" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" rows="3" [(ngModel)]="competationObj.description" name="description" placeholder="Enter description" required></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Start Date</label>
+                <input type="date" class="form-control" [(ngModel)]="competationObj.startDate" name="startDate" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">End Date</label>
+                <input type="date" class="form-control" [(ngModel)]="competationObj.endDate" name="endDate" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select class="form-control" [(ngModel)]="competationObj.status" name="status" required>
+                  <option value="">Select status</option>
+                  <option value="Upcoming">Upcoming</option>
+                  <option value="Ongoing">Ongoing</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-custom w-100 mt-2" (click)="onSave()">Save Competition</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+    </div>
+
+

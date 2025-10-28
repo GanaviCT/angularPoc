@@ -1,0 +1,80 @@
+
+.card-container {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(135deg, #667eea, #764ba2, #6a11cb);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h3 {
+      color: #4e54c8;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    label {
+      font-weight: 600;
+      text-align: left;
+      display: block;
+    }
+
+    input, select {
+      border-radius: 7px !important;
+      border: 1px solid #ccc !important;
+      padding: 10px !important;
+    }
+
+    input:focus, select:focus {
+      border-color: #764ba2 !important;
+      box-shadow: 0 0 8px rgba(118, 75, 162, 0.3) !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #4e54c8, #8f94fb);
+      border: none;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 7px;
+      width: 100%;
+      margin-top: 10px;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(78, 84, 200, 0.3);
+    }
+
+    .toggle-btn {
+      color: #4e54c8;
+      font-weight: bold;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .info-text {
+      margin-top: 15px;
+      text-align: left;
+      font-size: 0.9rem;
+    }

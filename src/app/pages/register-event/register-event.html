@@ -1,0 +1,33 @@
+ <div class="parent-container">
+
+    <div class="container py-5 mt-4">
+    <h2 class="text-left text-uppercase fw-bold mb-4">Submit Your Project</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+        <div class="submission-card">
+          <form id="projectForm" [formGroup]="submissionForm">
+            <div class="mb-3">
+              <label class="form-label">Project Title</label>
+              <input type="text" formControlName="projectTitle" class="form-control" id="projectTitle" placeholder="Enter your project title" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Project Description</label>
+              <textarea formControlName="description" class="form-control" id="description" rows="4" placeholder="Describe your project in detail" required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">GitHub Repository Link</label>
+              <input type="url" formControlName="githubLink" class="form-control" id="githubLink" placeholder="https://github.com/username/repository"
+                pattern="https?://github\.com/.+" required>
+            </div>
+
+            <button type="button" (click)="onSubmit()" class="btn btn-submit w-100"><i class="fa fa-upload"></i> Submit Project</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>
+
+ 

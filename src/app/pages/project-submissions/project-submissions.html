@@ -1,0 +1,53 @@
+<div class="parent-container">
+  <div class="container mt-8">
+    <div class="container mt-5">
+      <div class="card">
+        <div class="card-header text-left">Project Submissions</div>
+        <div class="card-body table-responsive">
+          <table class="table table-hover table-bordered text-center align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th>#</th>
+                <th>Submission ID</th>
+                <th>Project Title</th>
+                <th>Email</th>
+                <th>GitHub</th>
+                <th>Status</th>
+                <th>Rank</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for(item of submissionsList; track $index){
+              <tr>
+                <td>{{ $index + 1 }}</td>
+                <td>{{ item.submissionId }}</td>
+                <td>{{ item.projectTitle }}</td>
+                <td>{{ item.email }}</td>
+                <td>
+                  <a [href]="item.githubLink" target="_blank">{{ item.githubLink }}</a>
+                </td>
+                <td>{{ item.status }}</td>
+                <td>{{ item.rank }}</td>
+                <td>
+                  <div class="d-flex justify-content-center gap-2">
+                    <button (click)="onWinner(item.submissionId)" class="btn btn-sm btn-primary">
+                      <i class="fa fa-eye">Winner</i>
+                    </button>
+                    <button (click)="onApprove(item.submissionId)" class="btn btn-sm btn-success">
+                      <i class="fa fa-check">Approve</i>
+                    </button>
+                    <button (click)="onReject(item.submissionId)" class="btn btn-sm btn-danger">
+                      <i class="fa fa-times">Reject</i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

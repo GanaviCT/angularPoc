@@ -1,0 +1,130 @@
+
+    <section class="hero">
+        <div class="container">
+            <h1>Organize & Participate Easily</h1>
+            <p class="lead my-4">Simplifying hackathon and competition management for colleges and companies</p>
+            <a routerLink="/register" class="btn btn-primary btn-lg me-3 fw-bold px-5">
+                <i class="fa fa-rocket"></i> Register Now
+            </a>
+        </div>
+    </section>
+
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Why Choose HackathonHub?</h2>
+                <p class="text-muted">Built to help Organizers and Participants</p>
+            </div>
+            <div class="row text-center g-4">
+                <div class="col-md-4">
+                    <div class="feature-icon bg-primary text-white mb-3">
+                        <i class="fa fa-users fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold">For Participants</h4>
+                    <p class="text-muted">Quick and Easy registration, real-time and team collaboration</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-icon bg-success text-white mb-3">
+                        <i class="fa fa-dashboard fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold">For Organizers</h4>
+                    <p class="text-muted">Manage registrations, communicate with teams, and schedule rounds smoothly</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-icon bg-warning text-white mb-3">
+                        <i class="fa fa-trophy fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold">Winner Dashboard</h4>
+                    <p class="text-muted">Announce winners with beautiful result pages and shareable certificates</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="compitions" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Upcoming Competitions</h2>
+                <p class="text-muted">Join exciting hackathons and competitions hosted by top colleges and companies</p>
+            </div>  
+            <div class="row g-4">
+                @for(item of $eventCompetation | async; track $index) {
+                    <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">{{item.title}}</h5>
+                            <p class="card-text">{{item.description}}</p>
+
+                            <a [routerLink]="['/registerEvent', item.competitionId]" class="btn btn-primary">Register</a>
+                        </div>
+                    </div>
+                </div>
+                }
+                
+                <!-- <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">AI & ML Hackathon 2025</h5>
+                            <p class="card-text">Hosted by Hg Infotech | Date: Dec 5-7, 2025. 20 slots</p>
+                            <a href="#" class="btn btn-primary">Register</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">AI Hackathon 2025</h5>
+                            <p class="card-text">Hosted by Hg Infotech | Date: Dec 12-14, 2025</p>
+                            <a href="#" class="btn btn-primary">Register</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Project Challenge 2025</h5>
+                            <p class="card-text">Hosted by Hg Infotech | Date: Dec 12-14, 2025</p>
+                            <a href="#" class="btn btn-primary">Register</a>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="testimonials" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">What Our Users Say</h2>
+                <p class="text-muted">Hear from participants and organizers</p>
+           </div>
+           <div class="row g-4">
+               <div class="col-md-4">
+                   <div class="card shadow-sm">
+                       <div class="card-body">
+                           <p class="card-text">"HackathonHub made it so easy to register and collaborate with my team!"</p>
+                           <footer class="blockquote-footer">John Doe, Participant</footer>
+                       </div>
+                   </div>
+               </div>
+               <div class="col-md-4">
+                   <div class="card shadow-sm">
+                       <div class="card-body">
+                           <p class="card-text">"As an organizer, I found all the tools I needed in one place. Highly recommend!"</p>
+                           <footer class="blockquote-footer">Jane Smith, Organizer</footer>
+                       </div>
+                   </div>
+               </div>
+               <div class="col-md-4">
+                   <div class="card shadow-sm">
+                       <div class="card-body">
+                           <p class="card-text">"The winner dashboard is a game changer! Love the certificates feature."</p>
+                           <footer class="blockquote-footer">Alice Johnson, Participant</footer>
+                       </div>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>

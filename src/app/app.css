@@ -1,0 +1,9 @@
+.navbar {
+    background: linear-gradient(90deg, #4e54c8, #8f94fb);
+}
+
+footer {
+    background: #4e54c8;
+    color: white;
+    padding: 30px 0;
+}

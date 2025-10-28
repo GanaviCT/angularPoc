@@ -1,0 +1,112 @@
+.parent-container {
+  background: linear-gradient(to right, #141e30, #243b55);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  padding: 30px;
+  padding-top: 120px; 
+  min-height: 100vh;  
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; 
+}
+
+.dashboard-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: bold;
+      margin-bottom: 40px;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dashboard-card {
+      border-radius: 18px;
+      padding: 30px;
+      color: white;
+      height: 180px;
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .dashboard-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 12px 30px rgba(255, 255, 255, 0.4);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .dashboard-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      opacity: 0.9;
+    }
+
+    .number {
+      font-size: 2.2rem;
+      font-weight: bold;
+    }
+
+    .gradient-1 {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+    }
+
+    .gradient-2 {
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+    }
+
+    .gradient-3 {
+      background: linear-gradient(135deg, #00b09b, #96c93d);
+    }
+
+    .gradient-4 {
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+    }
+
+    .gradient-5 {
+      background: linear-gradient(135deg, #2980b9, #2c3e50);
+    }
+
+    .gradient-6 {
+      background: linear-gradient(135deg, #8e2de2, #4a00e0);
+    }
+
+    .gradient-7 {
+      background: linear-gradient(135deg, #ff5f6d, #ffc371);
+    }
+
+    .gradient-8 {
+      background: linear-gradient(135deg, #11998e, #38ef7d);
+    }
+
+    .gradient-9 {
+      background: linear-gradient(135deg, #ec008c, #fc6767);
+    }
+
+    .container {
+      max-width: 1200px;
+    }

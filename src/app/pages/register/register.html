@@ -1,0 +1,56 @@
+<div class="card-container mx-auto mt-5">
+    <!-- Register Form (Default Visible) -->
+    <div id="registerForm" [class]="isLoginFormVisible() ? 'hidden' : ''" class="">
+      <h3 class="text-center color-white"><i class="fa fa-user-plus"></i> Register</h3>
+      <form>
+        <div class="mb-3">
+          <label>Full Name</label>
+          <input type="text" class="form-control" [(ngModel)]="registerObj.fullName" name="fullName" placeholder="Enter full name" required>
+        </div>
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="email" class="form-control" [(ngModel)]="registerObj.email" name="email" placeholder="Enter email" required>
+        </div>
+        <div class="mb-3">
+          <label>Password</label>
+          <input type="password" class="form-control" [(ngModel)]="registerObj.password" name="password" placeholder="Create password" required>
+        </div>
+        <div class="mb-3">
+          <label>College Name</label>
+          <input type="text" class="form-control" [(ngModel)]="registerObj.collegeName" name="collegeName" placeholder="Enter college name" required>
+        </div>
+        <div class="mb-3">
+          <label>Role</label>
+          <select class="form-control" [(ngModel)]="registerObj.role" name="role" required>
+            <option value="">Select Role</option>
+            <option value="Student">Student</option>
+            <option value="Organizer">Organizer</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" (click)="onRegister()">Register</button>
+        <p class="info-text">Already Registered?
+        <button class="toggle-btn" (click)="toggleForms()">Login Here</button>
+      </p>
+      </form>
+      
+    </div>
+
+    <!-- Login Form (Hidden Initially) -->
+    <div id="loginForm" [class]="isLoginFormVisible() ? '' : 'hidden'">
+      <h3><i class="fa fa-sign-in"></i> Welcome Back</h3>
+      <form>
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="email" class="form-control" [(ngModel)]="loginObj.email" name="email" placeholder="Enter email" required>
+        </div>
+        <div class="mb-3">
+          <label>Password</label>
+          <input type="password" class="form-control" [(ngModel)]="loginObj.password" name="password" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" (click)="onLogin()">Login</button>
+      </form>
+      <p class="info-text">Don't have an account?
+        <button class="toggle-btn" (click)="toggleForms()">Register Here</button>
+      </p>
+    </div>
+  </div>
